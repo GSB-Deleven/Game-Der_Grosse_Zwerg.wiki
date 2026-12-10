@@ -91,10 +91,13 @@ Weitere Möglichkeiten:
 | `wuensche: [{ wunsch, sagt, danke }, …]` | Mehrere Wünsche nacheinander (wie bei Füürio) |
 | `anzahl: 3` | Braucht 3 Stück (Blase zeigt «1/3») |
 | `wunsch: 'huehner'`, `anzahl: 3`, `ausreisser: [[x, y], …]` | **Hühner einfangen:** Hühner laufen an diesen Stellen herum. Beim ersten Hinlaufen flattern sie davon, beim zweiten Mal hüpfen sie zurück zur Figur (`weiter: 'Noch {rest}!'`) |
+| `tier: 'schaf'` / `'zicklein'` / `'kaefer'` (zusätzlich zu `huehner`), `bild: 'zicklein0'` | **Andere Tiere einfangen:** gleich wie Hühner, aber Schafe, Zicklein (Gipfel) oder Glühwürmchen (`kaefer`, leuchten im Dunkeln, dunkler Wald). Ton und Licht stehen in `TIERE` oben in `Welt.js` |
+| `wunsch: 'begleiten'`, `ziel: [x, y]` | **Begleiten:** Nach dem Reden läuft die Figur hinter dem Grossen Zwerg her. Der Pfeil zeigt mit Fähnchen zum Ziel; dort bleibt sie stehen (auch nach dem Neuladen). Texte: `sagt`, `unterwegs` (wenn man sie unterwegs antippt), `danke`. Beispiele: Mira im dunklen Wald, die Kinder auf dem Marktplatz |
 | `wunsch: 'suchen'`, `verstecke: [[x, y], …]` | **Versteckis:** Die Figur versteckt sich hinter einem dieser Dinge (Busch, Fass, Tanne …). Das richtige raschelt und kichert. Texte: `zaehlen`, `leer: [...]`, `gefunden` |
 | `selberSuchen: true`, `falsch: '…'` (in einem Wunsch) | **Selber suchen** (z. B. Farben): Der Pfeil zeigt die richtige Quelle erst, wenn man einmal das Falsche gebracht hat. `falsch` wird dann gesagt |
 | `geschenk: 'fackel'` | Gibt nach dem Helfen etwas mit |
 | `versteckt: true` | Erst unsichtbar, erscheint durch ein Ereignis (`zeige`) |
+| `bisKapitel: 5` | Ab dem nächsten Kapitel ist die Figur nicht mehr da (z. B. Füürio in der Höhle, wenn man in der Ehrengarde über die Reisekarte zurückkommt) |
 | `licht: 70`, `lichtNachErfuellt: true` | Leuchtet (in dunklen Karten), optional erst nach dem Helfen |
 | `sprecher: 'held'` | Der Grosse Zwerg spricht die Texte selbst |
 | `aussehen: 'drache'`, `zustand: 'froh'` | Füürio (belegt 3 × 2 Felder) |
@@ -191,6 +194,10 @@ Aufgaben über eine Tür hinweg gehen von selbst: Wunsch draussen (`wunsch: 'jac
 **Spielstand:** Buchstaben bestehender Figuren nie umbenennen (sonst gehen erfüllte Wünsche verloren), neue Figuren
 bekommen neue Buchstaben.
 
+**Reisekarte:** Gehört die neue Karte zu einem Ort auf der Reisekarte, in `src/levels/reisekarte.js` bei diesem Ort unter
+`karten` eintragen (oder einen neuen Ort mit Bild anlegen). Führt eine Tür an einen anderen Ort, läuft der Zwerg
+dazwischen von selbst über die Karte; Türen innerhalb eines Orts (Haus, Mine) gehen direkt.
+
 Coole Momente mit Splash stehen unter `meilensteine` (`{ herzen: 1 }`, `{ wunsch: 'frucht' }`, `{ figuren: ['see:a'] }`).
 
 ## 8. Neue Mission für die Ehrengarde (Kapitel 6)
@@ -214,7 +221,11 @@ Nach dem Abspann wählt man Missionen am Missionsbrett. So kommt eine neue dazu:
    (Mühle, das Ganze wird am Schluss mit `verwandle` getauscht), Laterne anzünden mit `schild: 'laterne_aus', zu: '!', icon: false`,
    Troll als grosse Figur `aussehen: 'troll', zustand: 'weh'` (am Schluss `{ zustand: ['g', 'froh'] }`).
    Vorschau aller Ehrengarde-Bilder: `galerie.html?nur=garde`.
-5. `KAPITEL=6 node tests/durchlauf.mjs` spielt alle Missionen automatisch durch.
+5. **Reisekarte:** In `src/levels/reisekarte.js` unter `ORTE` einen Missionsort mit `mission: 'meine-id'`, Name, `hin`-Text
+   (wird beim Losgehen vorgelesen) und Platz `x, y` (Karte ist 240 x 135 Punkte) eintragen, unter `WEGE` einen Weg
+   dorthin (`['zuhause', 'meinort', [knickX, knickY]]`). Ein kleines Bild in `ORT_BILDER` in `src/grafik/reisekarte.js` malen
+   (gleicher Name wie der Ort). Ohne Eintrag startet die Mission einfach ohne Reise. Vorschau: `galerie.html?nur=reisekarte`.
+6. `KAPITEL=6 node tests/durchlauf.mjs` spielt alle Missionen automatisch durch.
 
 ## 9. Ausprobieren
 - `npm run pruefen` – findet Tippfehler und unerreichbare Figuren
